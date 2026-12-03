@@ -22,10 +22,14 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 120
     env:
-      PACKAGE: XC3-Setup-0.2.19-cheats.2-windows.zip
-      RELEASE_TAG: v0.2.19-cheats.2   # bump with PACKAGE for the next release; empty to build only
+      PACKAGE: XC3-Setup-0.2.22-cheats.1-windows.zip
+      RELEASE_TAG: v0.2.22-cheats.1   # bump with PACKAGE for the next release; empty to build only
+      VERSION: "0.2.22"               # upstream's release job writes VERSION from its tag; the package reports this
     steps:
       - uses: actions/checkout@v7
+      - name: Version of this build
+        shell: bash
+        run: echo "${{ env.VERSION }}" > VERSION
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
